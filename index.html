@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhinesh S — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f5f0e8;
+  --warm-white: #faf8f4;
+  --ink: #1a1714;
+  --ink-light: #3d3830;
+  --muted: #8a8278;
+  --accent: #c84b2f;
+  --accent-warm: #e8885a;
+  --border: #ddd8ce;
+  --card-bg: #f0ebe0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3.5rem;
+  background: rgba(250,248,244,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 3.5rem;
+  padding-top: 80px;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-left { }
+
+.hero-greeting {
+  font-family: 'Caveat', cursive;
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wave {
+  display: inline-block;
+  animation: wave 2.5s ease infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(18deg); }
+  40% { transform: rotate(-8deg); }
+  60% { transform: rotate(14deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+.hero-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 2.25rem;
+  font-weight: 300;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.chip {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.85rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  color: var(--ink-light);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 2rem;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  border: 1.5px solid var(--ink);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--ink-light);
+  border-radius: 50px;
+  text-decoration: none;
+  transition: color 0.2s, transform 0.15s;
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* Hero right — personal touch card */
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.personal-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 340px;
+  position: relative;
+}
+
+.personal-card::before {
+  content: '"';
+  font-family: 'Instrument Serif', serif;
+  font-size: 6rem;
+  color: var(--border);
+  position: absolute;
+  top: -1.2rem;
+  left: 1.5rem;
+  line-height: 1;
+}
+
+.card-quote {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-light);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.card-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.detail-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ── SECTION COMMON ── */
+section {
+  padding: 6rem 3.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.02em;
+}
+
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 3rem;
+}
+
+.section-title em { font-style: italic; color: var(--accent); }
+
+/* ── ABOUT ── */
+#about {
+  border-top: 1px solid var(--border);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 0.95rem;
+  color: var(--ink-light);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 1.1rem;
+}
+
+.about-text p:last-child { margin-bottom: 0; }
+
+.about-text strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-sidebar { }
+
+.sidebar-note {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-note-label {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.sidebar-note p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.fun-facts {
+  margin-top: 2rem;
+}
+
+.fun-facts-title {
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.fact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.fact-list li {
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.6;
+}
+
+.fact-list li::before {
+  content: '→';
+  color: var(--accent);
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  margin-top: 0.15em;
+}
+
+/* ── PROJECTS ── */
+#projects { border-top: 1px solid var(--border); }
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.project-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 2rem;
+  align-items: start;
+  padding: 2rem 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.project-item:hover {
+  border-color: rgba(200, 75, 47, 0.3);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  transform: translateY(-2px);
+}
+
+.project-num {
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  color: var(--border);
+  line-height: 1;
+  user-select: none;
+}
+
+.project-body {}
+
+.project-tag-line {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.project-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+  color: var(--ink);
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+  font-weight: 300;
+}
+
+.project-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pill {
+  font-size: 0.68rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.project-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.project-year {
+  font-size: 0.72rem;
+  color: var(--border);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+}
+
+/* ── SKILLS ── */
+#skills { border-top: 1px solid var(--border); }
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  transition: border-color 0.2s;
+}
+
+.skill-card:hover { border-color: rgba(200, 75, 47, 0.25); }
+
+.skill-card-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.01em;
+}
+
+.skill-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.skill-items li {
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: color 0.15s;
+}
+
+.skill-items li::before {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.skill-items li:hover { color: var(--ink); }
+.skill-items li:hover::before { background: var(--accent); }
+
+/* ── CONTACT ── */
+#contact {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+.contact-inner {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.contact-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.contact-title em { font-style: italic; color: var(--accent); }
+
+.contact-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.contact-btns {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact-btn {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 1.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  text-decoration: none;
+  color: var(--ink-light);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contact-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--card-bg);
+}
+
+.contact-btn.email-btn {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.contact-btn.email-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.footer-hand {
+  font-family: 'Caveat', cursive;
+  font-size: 0.9rem;
+  color: var(--ink-light);
+}
+
+/* ── DIVIDER LINE ── */
+.divider {
+  width: 40px;
+  height: 1.5px;
+  background: var(--accent);
+  margin: 0 0 2.5rem;
+}
+
+/* ── SCROLL FADE ── */
+.appear {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.appear.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1.1rem 1.5rem; }
+  section { padding: 4.5rem 1.5rem; }
+  #hero {
+    grid-template-columns: 1fr;
+    padding: 6rem 1.5rem 3rem;
+    min-height: auto;
+    gap: 3rem;
+  }
+  .hero-right { justify-content: flex-start; }
+  .personal-card { max-width: 100%; }
+  .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .skills-layout { grid-template-columns: 1fr 1fr; }
+  .project-item { grid-template-columns: 60px 1fr; }
+  .project-aside { display: none; }
+}
+
+@media (max-width: 600px) {
+  .skills-layout { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .nav-links { display: none; }
+  .hero-name { font-size: 2.8rem; }
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">dhinesh s.</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-greeting">
+      <span class="wave">👋</span> hey there!
+    </div>
+    <h1 class="hero-name">
+      I'm <em>Dhinesh</em>,<br>
+      I build things<br>for the web.
+    </h1>
+    <p class="hero-desc">
+      Electronics & Instrumentation student by day, full-stack developer by night. I like the point where circuits meet code — and where design meets function.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">EIE Engineer</span>
+      <span class="chip">Full-Stack Dev</span>
+      <span class="chip">UI Design</span>
+      <span class="chip">Photography</span>
+      <span class="chip">Prompt Engineering</span>
+      <span class="chip">Event Organizer</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">See my work</a>
+      <a href="#contact" class="btn-secondary">Say hello →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="personal-card">
+      <p class="card-quote">
+        I find beauty in the space between hardware precision and software creativity.
+      </p>
+      <div class="card-details">
+        <div class="card-detail-item">
+          <div class="detail-dot"></div>
+          <span>Based in Tamil Nadu, India</span>
+        </div>
+        <div class="card-detail-item">
+          <div class="detail-dot"></div>
+          <span>Open to opportunities</span>
+        </div>
+        <div class="card-detail-item">
+          <div class="detail-dot"></div>
+          <span>2+ years building on the web</span>
+        </div>
+        <div class="card-detail-item">
+          <div class="detail-dot"></div>
+          <span>Loves IoT & embedded systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="appear">
+    <div class="section-eyebrow">a bit about me</div>
+    <h2 class="section-title">Hardware roots.<br><em>Software soul.</em></h2>
+  </div>
+  <div class="about-layout">
+    <div class="about-text appear">
+      <p>I'm an Electronics and Instrumentation Engineering student, but honestly, I've always been a bit of a crossover person. I got into hardware because I genuinely love understanding how things work at the circuit level — sensors, actuators, control systems. But somewhere along the way I realized I also really enjoy making things <strong>look and feel good</strong> on screen.</p>
+      <p>So I started learning web development. Not from a bootcamp or a structured course — more like, I had an idea, built it badly, rebuilt it less badly, and kept going. HTML and CSS first, then JavaScript started making sense, then Java for backend stuff. Slowly it added up.</p>
+      <p>What I find genuinely exciting is that engineering background actually makes me a <strong>better developer</strong>. I think in systems. I care about why things break, not just that they do. And I really value clean, honest design over flashy noise.</p>
+      <p>Right now I'm focused on building full-stack projects, improving my Java skills, and figuring out where I want to take all of this next. Still figuring some things out — and I think that's okay.</p>
+    </div>
+    <div class="about-sidebar appear">
+      <div class="sidebar-note">
+        <div class="sidebar-note-label">currently studying</div>
+        <p>B.E. Electronics & Instrumentation Engineering — bridging the analog and digital worlds.</p>
+      </div>
+      <div class="sidebar-note">
+        <div class="sidebar-note-label">what drives me</div>
+        <p>I want to build things that actually solve problems — not just look nice in a portfolio. Real utility, honest design.</p>
+      </div>
+      <div class="fun-facts">
+        <div class="fun-facts-title">a few random things —</div>
+        <ul class="fact-list">
+          <li>I also do photography when I get the chance</li>
+          <li>Organized events at college — enjoyed it more than expected</li>
+          <li>PLC and SCADA are genuinely fun to me (I know, I know)</li>
+          <li>Curiosity is probably my most consistent trait</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="appear">
+    <div class="section-eyebrow">things I've built</div>
+    <h2 class="section-title">A couple of<br><em>projects.</em></h2>
+  </div>
+  <div class="projects-list">
+
+    <div class="project-item appear">
+      <div class="project-num">01</div>
+      <div class="project-body">
+        <div class="project-tag-line">Embedded Systems · AgriTech</div>
+        <h3 class="project-title">Smart Integrated Aqueroponics Farming</h3>
+        <p class="project-desc">
+          A hybrid farming system that merges aeroponics and aquaponics — two methods that don't usually talk to each other. Embedded controllers and IoT sensors monitor water quality, nutrients, and environment automatically. I liked this one because it sat right at the intersection of my engineering background and my interest in automation. Got to think about both the hardware side (sensors, actuators, controllers) and the logic that ties it all together.
+        </p>
+        <div class="project-pills">
+          <span class="pill">Embedded Systems</span>
+          <span class="pill">IoT Sensors</span>
+          <span class="pill">Automation & Control</span>
+          <span class="pill">Actuators</span>
+        </div>
+      </div>
+      <div class="project-aside">
+        <span class="project-year">2024</span>
+      </div>
+    </div>
+
+    <div class="project-item appear">
+      <div class="project-num">02</div>
+      <div class="project-body">
+        <div class="project-tag-line">Web App · Discovery</div>
+        <h3 class="project-title">Local Vibe Spot Finder</h3>
+        <p class="project-desc">
+          This one started from a real frustration — Google Maps gives you popular places, but sometimes you want something different. Something that matches your mood. So I built an app that filters local spots by vibe: chill, adventurous, romantic, etc. Used Google Maps API for location, MongoDB for storing spot data, and Java for the backend. It was my most complete full-stack project so far and I learned a lot from the backend side of it.
+        </p>
+        <div class="project-pills">
+          <span class="pill">HTML / CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Java</span>
+          <span class="pill">MongoDB</span>
+          <span class="pill">Google Maps API</span>
+        </div>
+      </div>
+      <div class="project-aside">
+        <span class="project-year">2025</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="appear">
+    <div class="section-eyebrow">tools & technologies</div>
+    <h2 class="section-title">What I<br><em>work with.</em></h2>
+  </div>
+  <div class="skills-layout">
+    <div class="skill-card appear">
+      <div class="skill-card-title">Languages</div>
+      <ul class="skill-items">
+        <li>Java</li>
+        <li>JavaScript</li>
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </div>
+    <div class="skill-card appear">
+      <div class="skill-card-title">Frameworks & APIs</div>
+      <ul class="skill-items">
+        <li>Spring Boot</li>
+        <li>REST APIs</li>
+        <li>Responsive Design</li>
+      </ul>
+    </div>
+    <div class="skill-card appear">
+      <div class="skill-card-title">Tools & Hardware</div>
+      <ul class="skill-items">
+        <li>Embedded Systems</li>
+        <li>IoT / Actuators</li>
+        <li>PLC & SCADA</li>
+        <li>Power BI</li>
+        <li>Git / GitHub</li>
+      </ul>
+    </div>
+    <div class="skill-card appear">
+      <div class="skill-card-title">Data Structures & Algorithms</div>
+      <ul class="skill-items">
+        <li>Arrays & Linked Lists</li>
+        <li>Stacks & Queues</li>
+        <li>Trees & Graphs</li>
+        <li>Sorting & Searching</li>
+        <li>Dynamic Programming</li>
+        <li>Recursion</li>
+      </ul>
+    </div>
+    <div class="skill-card appear">
+      <div class="skill-card-title">Databases</div>
+      <ul class="skill-items">
+        <li>MongoDB</li>
+        <li>MySQL</li>
+        <li>SQL Queries</li>
+      </ul>
+    </div>
+    <div class="skill-card appear">
+      <div class="skill-card-title">Design & Creative</div>
+      <ul class="skill-items">
+        <li>Figma</li>
+        <li>Photography</li>
+        <li>Prompt Engineering</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="appear">
+      <div class="section-eyebrow" style="text-align:center">let's talk</div>
+      <h2 class="contact-title">Got something<br><em>in mind?</em></h2>
+      <p class="contact-note">
+        Whether it's a project, an opportunity, or just a conversation about tech — I'm always up for it. Drop me a message.
+      </p>
+      <div class="contact-btns">
+        <a href="mailto:dhinesh@example.com" class="contact-btn email-btn">✉ Email me</a>
+        <a href="https://github.com/dhinesh-creator" target="_blank" class="contact-btn">GitHub</a>
+        <a href="https://www.linkedin.com/in/dhinesh-s-9940242a5" target="_blank" class="contact-btn">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Dhinesh S</span>
+  <span class="footer-hand">designed & built by me ✦</span>
+  <span>Tamil Nadu, India</span>
+</footer>
+
+<script>
+// Scroll-triggered fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.appear').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
